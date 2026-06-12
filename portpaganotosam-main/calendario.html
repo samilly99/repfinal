@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendário Escolar</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .pagina {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centraliza tudo na horizontal */
+            text-align: center;
+            padding: 20px;
+            background-color: #f1f9f5; /* Mantendo o tom de verde bem clarinho das outras páginas */
+            min-height: 100vh;
+        }
+
+        .pagina h1 {
+            color: #1b4332;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Aqui estão as informações que você pediu, aplicadas à imagem da página */
+        .pagina img {
+            max-width: 100%;
+            height: auto; /* Garante que a imagem não distorça */
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2rem; 
+        }
+
+        /* Estilo para a data atual ficar bonita para os pais */
+        .data-atual {
+            font-size: 1.2rem;
+            color: #2d6a4f;
+            font-weight: bold;
+            background-color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="logo-area">
+        <img src="img/logo.png" alt="Logo">
+        <span>Colégio Paganoto</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="contato.html">Contato</a>
+        <a href="professores.html">Professores</a>
+        <a href="calendario.html">Calendário</a>
+    </nav>
+</header>
+
+<section class="pagina">
+
+    <h1>Calendário Escolar</h1>
+    
+    <img src="img/calendario.png" alt="Calendário do Colégio">
+
+    <div class="data-atual">
+        Hoje é dia: <span id="data"></span>
+    </div>
+
+</section>
+
+<script>
+    const data = new Date();
+
+    // Adiciona o zero na frente de dias/meses menores que 10 para ficar mais organizado
+    const dia = String(data.getDate()).padStart(2, '0');
+    const mes = String(data.getMonth() + 1).padStart(2, '0');
+    const ano = data.getFullYear();
+
+    document.getElementById("data").innerHTML = dia + "/" + mes + "/" + ano;
+</script>
+
+</body>
+</html>
